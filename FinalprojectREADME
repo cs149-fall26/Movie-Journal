@@ -4,6 +4,19 @@ Movie Journal allows users to keep track of movies they watched.
 Users will be able to enter a movie's title, the date and time they watched
 it, what they rate it, as well as notes about the movie. 
 
+## How to Run
+
+1. Make sure Python is installed.
+2. Open the project folder in VS Code.
+3. Open the terminal.
+4. Run the following command:
+
+python main.py
+
+The program will display a menu where users can
+add, view, search, and calculate movie statistics. use # 1-6. 
+
+
 Hopefully the program will be able to save movie info in a CSV file so users will
 be able to access their movie history. 
 
