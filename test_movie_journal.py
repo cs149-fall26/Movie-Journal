@@ -27,6 +27,8 @@ def test_validate_rating():
     assert validate_rating(10) is True
     assert validate_rating(0) is False
     assert validate_rating(10.1) is False
+    assert validate_rating("hello") is False
+    assert validate_rating(None) is False
 
 
 def test_normalize_title():
@@ -59,6 +61,9 @@ def test_get_highest_rated_movie():
     assert get_highest_rated_movie(MOVIES) == MOVIES[0]
     assert get_highest_rated_movie([]) is None
 
+    reordered_movies = [MOVIES[1], MOVIES[2], MOVIES[0]]
+    assert get_highest_rated_movie(reordered_movies) == MOVIES[0]
+
 
 def test_get_lowest_rated_movie():
     """Test finding the lowest-rated movie."""
@@ -68,6 +73,15 @@ def test_get_lowest_rated_movie():
 
 def test_filter_movies_by_rating():
     """Test filtering movies by rating."""
-    assert filter_movies_by_rating(MOVIES, 8.0) == MOVIES[:2]
-    assert filter_movies_by_rating(MOVIES, 10.0) == []
-    assert filter_movies_by_rating([], 5.0) == []
+    result = filter_movies_by_rating(MOVIES, 8.0)
+
+    assert result == MOVIES[:2]
+
+    result = filter_movies_by_rating(MOVIES, 10.0)
+    assert result == []
+
+    result = filter_movies_by_rating([], 5.0)
+    assert result == []
+
+    result = filter_movies_by_rating(MOVIES, 3.0)
+    assert result == MOVIES
