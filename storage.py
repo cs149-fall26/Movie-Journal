@@ -3,12 +3,17 @@
 
 import csv
 import os
+from typing import Any
 
 FIELDNAMES = ["title", "date", "time", "rating", "notes"]
 
 
-def read_movies(filename: str) -> list:
-    """Read movie records from a CSV file."""
+def read_movies(filename: str) -> list[dict[str, Any]]:
+    """Read movie records from a CSV file.
+
+    Returns:
+        list: A list of movie dictionaries.
+    """
     movies = []
 
     if not os.path.exists(filename):
@@ -35,7 +40,7 @@ def read_movies(filename: str) -> list:
     return movies
 
 
-def append_movie(filename: str, movie: dict) -> None:
+def append_movie(filename: str, movie: dict[str, Any]) -> None:
     """Append a movie to the existing CSV file."""
     file_exists = os.path.exists(filename)
     needs_header = not file_exists or os.path.getsize(filename) == 0
