@@ -6,9 +6,10 @@ from datetime import datetime
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from typing import Any
 
 
-def display_movie_chart(movies: list) -> None:
+def display_movie_chart(movies: list[dict[str, Any]]) -> None:
     """Display a chart showing movies watched on each date."""
 
     if not movies:
